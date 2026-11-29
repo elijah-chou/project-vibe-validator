@@ -5,15 +5,14 @@ const mockCert = vi.fn();
 const mockFirestore = vi.fn().mockReturnValue({ collection: vi.fn() });
 const mockApps: unknown[] = [];
 
-vi.mock("firebase-admin", () => ({
-  default: {
-    apps: mockApps,
-    initializeApp: mockInitializeApp,
-    credential: {
-      cert: mockCert,
-    },
-    firestore: mockFirestore,
-  },
+vi.mock("firebase-admin/app", () => ({
+  getApps: () => mockApps,
+  initializeApp: mockInitializeApp,
+  cert: mockCert,
+}));
+
+vi.mock("firebase-admin/firestore", () => ({
+  getFirestore: mockFirestore,
 }));
 
 describe("firebase-admin library", () => {
